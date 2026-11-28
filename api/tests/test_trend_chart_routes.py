@@ -7,6 +7,7 @@ rules of the chart schema, the corrupt-file guard and the actor-injection fallba
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -70,7 +71,7 @@ def test_create_stamps_id_owner_and_created_time(world: tuple[FastAPI, Path]) ->
     body = {"id": "clientchosen", "owner": "admin1", "name": "Mine"}
     response = client.post("/trends/charts", json=_chart(**body), headers=headers)
     chart = response.json()
-    assert len(chart["id"]) == 12 and chart["id"].islower()
+    assert re.fullmatch(r"[a-z0-9]{12}", chart["id"]), chart["id"]
     assert (chart["owner"], chart["shared"]) == ("view1", False)
     assert chart["created_utc"] == chart["updated_utc"]
 
