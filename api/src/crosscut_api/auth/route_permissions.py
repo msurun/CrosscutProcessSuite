@@ -119,6 +119,7 @@ ROUTE_PERMISSIONS: dict[tuple[str, str], Requirement] = {
     ("POST", "/datasets/{dataset_id}/fuzzy/backtest"): "analysis.run",
     ("POST", "/datasets/{dataset_id}/supervisor/{sid}/advise"): "analysis.run",
     ("POST", "/supervisors/{sid}/log/{advice_id}/ack"): "analysis.run",
+    ("GET", "/datasets/{dataset_id}/operating-envelope"): "analysis.run",
     ("POST", "/datasets/{dataset_id}/anomaly/{aid}/scan"): "analysis.run",
     ("POST", "/datasets/{dataset_id}/equipment/{equipment_id}/learn"): "analysis.run",
     ("POST", "/datasets/{dataset_id}/softsensor/{sid}/run"): "analysis.run",
