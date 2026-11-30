@@ -55,9 +55,9 @@ def _sample_offset(metadata: dict, window_s: float) -> float:
     """Resolve a stamp to the composite midpoint, honoring an explicit offset."""
     stamp = _mapping(metadata.get("stamp", {}), "stamp")
     meaning = stamp.get("meaning", "middle")
-    offsets = {"start": window_s / 2, "end": -window_s / 2, "middle": 0.0, "mid": 0.0}
+    offsets = {"start": window_s / 2, "end": -window_s / 2, "middle": 0.0, "mid": 0.0, "report": window_s / 2}
     if meaning not in offsets:
-        raise AlignmentError("stamp.meaning: choose start, end or middle.")
+        raise AlignmentError("stamp.meaning: choose start, end, middle or report.")
     offset = stamp.get("offset_s", offsets[meaning])
     if isinstance(offset, bool) or not isinstance(offset, int | float) or not np.isfinite(offset):
         raise AlignmentError("stamp.offset_s: supply a finite number of seconds.")
