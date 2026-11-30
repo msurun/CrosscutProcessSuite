@@ -170,3 +170,28 @@ def test_viewers_cannot_change_the_mode_or_validate(world: tuple[FastAPI, Path])
                       headers=headers).status_code == 403
     assert client.post("/datasets/ds/softsensor/s1/validate", json={},
                        headers=headers).status_code == 403
+
+
+def test_presets_returns_the_catalogue(world: tuple[FastAPI, Path]) -> None:
+    """The presets endpoint lists every shipped preset with allowed_now."""
+    app, _ = world
+    client, headers = as_user(app, "view1")
+    response = client.get("/softsensor-presets", headers=headers)
+    assert response.status_code == 200
+    data = response.json()
+    assert "presets" in data and len(data["presets"]) >= 1
+    for preset in data["presets"]:
+        assert "key" in preset and "label" in preset and "allowed_now" in preset
+        assert "version" in preset and "status" in preset
+
+
+def test_validate_returns_preset_and_table(world: tuple[FastAPI, Path]) -> None:
+    """validate expands the view with preset, structure, strongest_baseline and table."""
+    app, root = world
+    client, headers = as_user(app, "eng1")
+    view = _validate(client, headers)
+    assert "preset" in view and "structure" in view
+    assert view["preset"] == "lab_quality_inference" and view["structure"] == "pls"
+    assert "strongest_baseline" in view and "table" in view
+    record = json.loads((root / "_softsensor" / "s1.validation.json").read_text())
+    assert view["strongest_baseline"] == record["strongest_baseline"]
